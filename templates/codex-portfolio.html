@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CODEX.04 - حلول رقمية متقدمة</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #6b21a8; --primary-light: #9333ea; --primary-dark: #581c87;
+            --dark-bg: #0f0f0f; --dark-card: #1a1a1a; --text-primary: #ffffff;
+            --text-secondary: #e0e0e0; --accent: #a78bfa;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--dark-bg); color: var(--text-primary); overflow-x: hidden; position: relative; }
+        .animated-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark-bg); z-index: -1; pointer-events: none; }
+        .wave-container { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle at 20% 50%, rgba(147, 51, 234, 0.1) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(107, 33, 168, 0.08) 0%, transparent 50%); animation: waveFlow 15s ease-in-out infinite; }
+        .wave-element { position: absolute; opacity: 0.05; }
+        .wave-1 { width: 150vw; height: 150%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><defs><pattern id="wave" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M0,60 Q30,30 60,60 T120,60" stroke="%239333ea" stroke-width="2" fill="none"/></pattern></defs><rect width="1200" height="120" fill="url(%23wave)"/></svg>') repeat; top: 10%; left: -10%; animation: waveScroll 20s linear infinite; }
+        .wave-2 { width: 150vw; height: 150%; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><defs><pattern id="wave2" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse"><circle cx="60" cy="60" r="30" stroke="%236b21a8" stroke-width="1" fill="none"/></pattern></defs><rect width="1200" height="120" fill="url(%23wave2)"/></svg>') repeat; bottom: 20%; left: -10%; animation: waveScroll 25s linear infinite reverse; }
+        @keyframes waveFlow { 0%, 100% { background-position: 0 0; } 50% { background-position: 100px -50px; } }
+        @keyframes waveScroll { 0% { transform: translateX(0); } 100% { transform: translateX(120px); } }
+        header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; backdrop-filter: blur(10px); background: rgba(15, 15, 15, 0.8); border-bottom: 1px solid rgba(147, 51, 234, 0.2); padding: 1.5rem 2rem; }
+        .header-content { max-width: 1400px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--primary-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 2px; }
+        .social-links { display: flex; gap: 1.5rem; align-items: center; }
+        .social-link { width: 40px; height: 40px; border-radius: 50%; background: rgba(147, 51, 234, 0.1); border: 1px solid rgba(147, 51, 234, 0.3); display: flex; align-items: center; justify-content: center; color: var(--accent); text-decoration: none; transition: all 0.3s ease; font-size: 1.2rem; }
+        .social-link:hover { background: var(--primary); transform: translateY(-3px); border-color: var(--primary-light); box-shadow: 0 10px 30px rgba(147, 51, 234, 0.3); }
+        main { padding-top: 120px; max-width: 1400px; margin: 0 auto; padding-bottom: 4rem; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; padding: 3rem 2rem; }
+        .card { background: rgba(26, 26, 26, 0.6); border: 1px solid rgba(147, 51, 234, 0.2); border-radius: 16px; padding: 2.5rem; backdrop-filter: blur(10px); cursor: pointer; transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1); position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 400px; opacity: 0; }
+        .card::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(147, 51, 234, 0.1), transparent); transition: left 0.5s ease; pointer-events: none; }
+        .card:hover::before { left: 100%; }
+        .card:hover { border-color: var(--primary-light); background: rgba(26, 26, 26, 0.8); transform: translateY(-10px); box-shadow: 0 20px 40px rgba(147, 51, 234, 0.2); }
+        .card-icon { font-size: 3rem; margin-bottom: 1.5rem; display: inline-block; }
+        .card-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 1rem; background: linear-gradient(135deg, var(--text-primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .card-description { color: var(--text-secondary); font-size: 1rem; line-height: 1.6; flex-grow: 1; margin-bottom: 1.5rem; }
+        .view-more-btn { margin-top: auto; background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 8px; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; font-weight: 600; align-self: flex-start; }
+        .view-more-btn:hover { transform: translateX(-5px); box-shadow: 0 10px 25px rgba(147, 51, 234, 0.4); }
+        .modal { display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%; background: rgba(15, 15, 15, 0.8); backdrop-filter: blur(5px); overflow-y: auto; }
+        .modal-content { background: rgba(26, 26, 26, 0.95); margin: 5% auto; padding: 3rem; border: 1px solid rgba(147, 51, 234, 0.3); border-radius: 16px; width: 90%; max-width: 700px; backdrop-filter: blur(10px); position: relative; }
+        .close { color: var(--accent); position: absolute; top: 1.5rem; left: 1.5rem; font-size: 2rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; line-height: 1; }
+        .close:hover { color: var(--primary-light); transform: rotate(90deg); }
+        .modal-title { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; margin-top: 0.5rem; background: linear-gradient(135deg, var(--primary-light), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .modal-text { color: var(--text-secondary); font-size: 1.05rem; line-height: 1.8; text-align: right; }
+        @media (min-width: 1200px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1400px) { .cards-grid { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 768px) { .cards-grid { grid-template-columns: 1fr; padding: 2rem 1rem; } .header-content { flex-direction: column; gap: 1rem; } .social-links { gap: 1rem; } .modal-content { width: 95%; padding: 2rem; margin: 20% auto; } .card { padding: 1.5rem; } .card-title { font-size: 1.5rem; } }
+        .fade-in-active { animation: fadeInUp 0.6s ease forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <div class="animated-background"><div class="wave-container"><div class="wave-element wave-1"></div><div class="wave-element wave-2"></div></div></div>
+    <header>
+        <div class="header-content">
+            <div class="logo">CODEX.04</div>
+            <div class="social-links">
+                <a href="#" class="social-link">📷</a><a href="#" class="social-link">💬</a><a href="#" class="social-link">✈️</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="cards-grid">
+            {% for card in cards %}
+            <div class="card" id="card-{{ card.section_type }}">
+                <div class="card-icon">{{ card.icon }}</div>
+                <h2 class="card-title">{{ card.title }}</h2>
+                <p class="card-description">{{ card.description }}</p>
+                <button class="view-more-btn" onclick="openModal('{{ card.section_type }}Modal')">رؤية المزيد</button>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    {% for card in cards %}
+    <div id="{{ card.section_type }}Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('{{ card.section_type }}Modal')">&times;</span>
+            <h2 class="modal-title">{{ card.modal_title }}</h2>
+            <div class="modal-text">
+                {{ card.modal_content|safe }}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <script>
+        function openModal(id) { const m = document.getElementById(id); if(m) { m.style.display = 'block'; document.body.style.overflow = 'hidden'; } }
+        function closeModal(id) { const m = document.getElementById(id); if(m) { m.style.display = 'none'; document.body.style.overflow = 'auto'; } }
+        window.onclick = function(e) { if (e.target.classList.contains('modal')) { e.target.style.display = 'none'; document.body.style.overflow = 'auto'; } }
+        document.addEventListener("DOMContentLoaded", function() {
+            document.querySelectorAll('.card').forEach((c, i) => { setTimeout(() => { c.classList.add('fade-in-active'); }, i * 120); });
+        });
+    </script>
+</body>
+</html>

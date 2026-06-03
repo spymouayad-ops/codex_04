@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>تعديل القسم | CODEX</title>
+    <style>
+        body { font-family: sans-serif; background: #0f0f0f; color: #fff; padding: 40px; }
+        .form-box { max-width: 600px; margin: 0 auto; background: #1a1a1a; padding: 30px; border-radius: 10px; border: 1px solid #2563eb; }
+        h2 { color: #60a5fa; margin-bottom: 20px; }
+        label { display: block; margin: 12px 0 6px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 10px; background: #0f0f0f; border: 1px solid #333; color: white; border-radius: 5px; box-sizing: border-box; }
+        button { background: #2563eb; color: white; padding: 12px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 20px; width: 100%; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>تعديل بيانات القسم: {{ card.title }}</h2>
+        <form method="POST">
+            <label>الأيقونة التعبيرية (Emoji):</label>
+            <input type="text" name="icon" value="{{ card.icon }}" required>
+            
+            <label>العنوان الرئيسي:</label>
+            <input type="text" name="title" value="{{ card.title }}" required>
+            
+            <label>الوصف المختصر:</label>
+            <textarea name="description" rows="3" required>{{ card.description }}</textarea>
+            
+            <label>عنوان النافذة المنبثقة (Modal Title):</label>
+            <input type="text" name="modal_title" value="{{ card.modal_title }}" required>
+            
+            <label>المحتوى الطويل والتفصيلي للمودال:</label>
+            <textarea name="modal_content" rows="6" required>{{ card.modal_content }}</textarea>
+            
+            <button type="submit">تحديث البيانات وحفظ التغييرات</button>
+        </form>
+    </div>
+</body>
+</html>
